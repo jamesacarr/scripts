@@ -2,8 +2,9 @@
 .DS_Store
 
 # Claude
-.claude/settings.local.json
 .worktrees
+**/.claude/.cc-writes/
+**/.claude/settings.local.json
 
 # IDE config
 .idea
@@ -14,5 +15,3 @@
 
 # Dependency directories
 node_modules/
-
-**/.claude/.cc-writes/

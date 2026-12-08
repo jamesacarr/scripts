@@ -90,13 +90,11 @@ sub_symlinks () {
 
   echo "--- Creating agent symlinks"
   mkdir -p ~/.pi/agent ~/.codex ~/.claude
-  for AGENT_FILE in "${DOTFILES_DIR}"/agents/*; do
-    if [ -f "$AGENT_FILE" ]; then
-      ln -sfv "$AGENT_FILE" ~/.pi/agent/$(basename "$AGENT_FILE")
-      ln -sfv "$AGENT_FILE" ~/.codex/$(basename "$AGENT_FILE")
-      ln -sfv "$AGENT_FILE" ~/.claude/$(basename "$AGENT_FILE")
-    fi
-  done
+  AGENTS_FILE="${DOTFILES_DIR}/agents/AGENTS.md"
+  ln -sfv "$AGENTS_FILE" ~/.pi/agent/AGENTS.md
+  ln -sfv "$AGENTS_FILE" ~/.codex/AGENTS.md
+  # Claude Code only reads AGENTS.md from the project path; its global file is CLAUDE.md
+  ln -sfv "$AGENTS_FILE" ~/.claude/CLAUDE.md
 
   echo "--- Done"
 }

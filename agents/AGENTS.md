@@ -178,6 +178,7 @@ After making code changes, run the project's lint and typecheck commands. Discov
 ## File searches
 
 - Search the working directory or specific known paths. Only search `~` or `/` if explicitly asked
+- Use `rg` instead of `grep -r` for code search. It skips gitignored and hidden files, so pass `--no-ignore --hidden` when searching build output, generated code, or dotfiles, and treat an empty result there as unverified until you've done so
 
 ## Git
 
